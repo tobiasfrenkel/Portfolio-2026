@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Branding Audiovisual — Radar | Tobias Frenkel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/ia-real-estate.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- =====================================================
+       NAVIGATION
+  ====================================================== -->
+  <nav class="nav-pill" aria-label="Navegación principal">
+    <a href="../../inicio/index.html" class="nav-item">Inicio</a>
+    <a href="../../contacto/index.html" class="nav-item">Contacto</a>
+  </nav>
+
+
+  <!-- =====================================================
+       HERO
+  ====================================================== -->
+  <header class="hero">
+
+    <div class="hero-text">
+      <h1 class="hero-title">IA Real<br> Estate</h1>
+      <h2 class="hero-subtitle">Real Estate IA – Visualización de Lotes</h2>
+
+      <p class="hero-description">
+        Una pieza audiovisual técnica que transforma terrenos en experiencias inmersivas, integrando herramientas de IA generativa para visualizar el potencial de cada lote con realismo y precisión.
+      </p>
+
+      <ul class="tag-list">
+        <li class="tag">After Effects</li>
+        <li class="tag">IA Generativa</li>
+        <li class="tag">3D Motion</li>
+      </ul>
+
+      <a href="#videoSection" class="btn-primary" id="heroPlayLink">
+        <svg class="btn-play-icon" width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+          <path d="M1 1v10l8-5-8-5z" fill="currentColor"/>
+        </svg>
+        Ver Video Completo
+      </a>
+    </div>
+
+    <div class="hero-media">
+      <img
+        class="hero-image"
+        src="assets/mockup-ia-real-estate-hero.png"
+        alt="Mockup del video IA Real Estate"
+      >
+      <div class="laptop-shadow" aria-hidden="true"></div>
+    </div>
+
+  </header>
+
+
+  <!-- =====================================================
+       DESAFÍO / OBJETIVO / RESULTADO
+  ====================================================== -->
+  <section class="process" aria-label="Proceso del proyecto">
+
+    <article class="process-card">
+      <h3>Desafío</h3>
+      <p>Lograr una representación visual atractiva y realista de un lote vacío, superando la limitación del espacio físico mediante tecnología para captar el interés de potenciales inversores.</p>
+      <span class="process-number">01</span>
+    </article>
+
+    <article class="process-card">
+      <h3>Objetivo</h3>
+      <p>Desarrollar un recorrido visual avanzado que proyecte el valor del terreno y sus posibilidades constructivas, optimizando la narrativa visual para facilitar la toma de decisiones.</p>
+      <span class="process-number">02</span>
+    </article>
+
+    <article class="process-card">
+      <h3>Resultado</h3>
+      <p>Un video impactante que comunica la visión del proyecto de forma técnica y emocional, destacando las virtudes del terreno y ofreciendo una experiencia inmersiva de alta calidad.</p>
+      <span class="process-number">03</span>
+    </article>
+
+  </section>
+
+
+<!-- =====================================================
+     VIDEO — mockup mobile estilo Instagram Reels
+====================================================== -->
+<section class="video-section" id="videoSection">
+
+  <div class="phone-frame" id="phoneFrame">
+
+    <div class="phone-notch" aria-hidden="true"></div>
+
+    <div class="reel-screen" id="reelScreen">
+
+      <video
+        class="reel-video"
+        id="videoPlayer"
+        src="assets/video-ia-real-estate.mp4"
+        playsinline
+        loop
+        preload="metadata"
+        muted
+      >
+        Tu navegador no soporta la reproducción de video.
+      </video>
+
+      <!-- barra de progreso tipo reel, arriba -->
+      <div class="reel-progress" aria-hidden="true">
+        <div class="reel-progress-fill" id="reelProgressFill"></div>
+      </div>
+
+      <!-- mute, arriba a la derecha -->
+      <button class="reel-mute" id="reelMute" aria-label="Activar / silenciar sonido">
+        <svg class="icon-vol-off" viewBox="0 0 24 24" fill="none">
+          <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#ffffff"/>
+          <path d="M15.5 9.5l5 5m0-5l-5 5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+        </svg>
+        <svg class="icon-vol-on" viewBox="0 0 24 24" fill="none" hidden>
+          <path d="M4 9v6h4l5 4V5L8 9H4z" fill="#ffffff"/>
+          <path d="M16 8.5a4.5 4.5 0 0 1 0 7" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+        </svg>
+      </button>
+
+      <!-- ícono central de pausa/play, aparece un instante y se desvanece -->
+      <div class="reel-center-icon" id="reelCenterIcon" aria-hidden="true">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#ffffff"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" hidden><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="#ffffff"/></svg>
+      </div>
+
+      <!-- capa clickeable para pausar/reproducir tocando en cualquier parte -->
+      <button class="reel-tap-layer" id="reelTapLayer" aria-label="Reproducir / Pausar"></button>
+
+      <!-- columna de acciones, derecha -->
+      <div class="reel-actions">
+
+        <button class="reel-action" id="reelLike" aria-label="Me gusta">
+          <svg class="icon-heart" viewBox="0 0 24 24" fill="none">
+            <path d="M12 20.5s-7.6-4.7-10-9.3C.5 7.8 2.4 4.5 5.8 4.1c2-.2 3.7.8 5 2.6 1.3-1.8 3-2.8 5-2.6 3.4.4 5.3 3.7 3.8 7.1-2.4 4.6-9.6 9.3-9.6 9.3z" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <span id="reelLikeCount">1.248</span>
+        </button>
+
+        <button class="reel-action" aria-label="Comentarios">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V16H4V5z" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round" fill="none"/></svg>
+          <span>96</span>
+        </button>
+
+        <button class="reel-action" aria-label="Compartir">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5L21 4l-6.5 18-3.3-7.2L3 11.5z" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round" fill="none"/></svg>
+          <span>Compartir</span>
+        </button>
+
+        <button class="reel-action" id="reelSave" aria-label="Guardar">
+          <svg class="icon-bookmark" viewBox="0 0 24 24" fill="none">
+            <path d="M6 3.5h12v17l-6-4.2-6 4.2v-17z" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="reel-disc" id="reelDisc">
+          <img src="assets/avatar-tobias.jpg" alt="">
+        </div>
+
+      </div>
+
+      <!-- usuario + caption + audio, abajo a la izquierda -->
+      <div class="reel-caption">
+
+        <div class="reel-user">
+          <img class="reel-avatar" src="assets/avatar-tobias.jpg" alt="">
+          <span class="reel-username">tobifrenkel</span>
+          <button class="reel-follow" id="reelFollow">Seguir</button>
+        </div>
+
+        <p class="reel-text">
+          Recorrido exclusivo por esta propiedad 🏠✨ — edición y motion
+          graphics para mostrar cada ambiente como se merece.
+        </p>
+
+        <div class="reel-audio">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 18V6l11-2v12" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="6.5" cy="18" r="2.5" stroke="#ffffff" stroke-width="1.6"/><circle cx="17.5" cy="16" r="2.5" stroke="#ffffff" stroke-width="1.6"/></svg>
+          <span>Audio original · Tobias Frenkel</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="js/ia-real-estate.js"></script>
+</body>
+</html>
