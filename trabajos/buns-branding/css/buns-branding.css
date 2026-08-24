@@ -1,0 +1,863 @@
+/* =========================================================
+   TOKENS — light theme (distinto del negro de Inicio/Contacto)
+   ========================================================= */
+:root{
+  --bg-a: #f2f3f4;
+  --bg-b: #dcdedf;
+  --text: #101010;
+  --muted: #6c6c6f;
+  --muted-2: #8c8c8f;
+
+  --pill-bg: linear-gradient(160deg,#eceded,#d7d9da);
+  --pill-border: rgba(0,0,0,0.06);
+
+  --card-bg: linear-gradient(160deg,#f4f4f5,#c9cacc);
+  --card-border: rgba(255,255,255,0.6);
+
+  --font-display: 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+
+  /* límite de ancho de contenido, consistente en toda la página */
+  --content-max: 1320px;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-behavior:smooth; }
+
+html, body{
+  width:100%;
+  overflow-x:hidden; /* red de seguridad contra desbordes horizontales */
+}
+
+body{
+  background: radial-gradient(circle at 28% 0%, var(--bg-a), var(--bg-b) 78%);
+  color:var(--text);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+}
+
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; }
+
+.page{ width:100%; overflow-x:hidden; }
+
+img{ max-width:100%; }
+
+/* ============ Nav pill ============ */
+.nav-pill{
+  position:fixed;
+  top:24px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:100;
+  display:flex;
+  gap:4px;
+  padding:6px;
+  border-radius:999px;
+  background:var(--pill-bg);
+  border:1px solid var(--pill-border);
+  box-shadow:0 8px 22px rgba(0,0,0,0.10);
+}
+
+.nav-item{
+  padding:9px 20px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:color .3s ease, background .3s ease;
+  white-space:nowrap;
+}
+
+.nav-item:hover{ color:var(--text); }
+
+/* ============ Hero ============ */
+.hero{
+  width:100%;
+  max-width: var(--content-max);
+  margin:0 auto;
+
+  /* padding fluido: nunca menos de lo necesario para no chocar
+     con el nav-pill fijo arriba, nunca más de lo razonable en
+     monitores grandes */
+  padding: clamp(40px, 5vh, 60px) clamp(20px, 5vw, 64px) clamp(24px, 4vh, 40px);
+
+  display:grid;
+  grid-template-columns:0.86fr 1.14fr;
+  gap: clamp(24px, 4vw, 40px);
+  align-items:center;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 5.4vw, 76px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.hero-subtitle {
+  margin-top: clamp(12px, 2vh, 20px);
+  font-size: clamp(18px, 1.9vw, 25px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.hero-description {
+  margin-top: clamp(12px, 2vh, 20px);
+  max-width: 500px;
+  font-size: clamp(14.5px, 1vw, 16.5px);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tag-list{
+  margin-top: clamp(16px, 2.4vh, 22px);
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.tag {
+  padding: 9px 17px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(0,0,0,0.09);
+  white-space:nowrap;
+}
+
+.btn-primary {
+  margin-top: clamp(20px, 3vh, 28px);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 26px;
+  border-radius: 999px;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 34px -10px rgba(0,0,0,0.45);
+}
+
+.btn-play-icon{ flex:none; }
+
+/* ============ Hero mockup ============ */
+.hero-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0px, 1vh, 100px) 0;
+  min-width:0; /* evita que el grid lo empuje a desbordar */
+}
+
+.hero-image{
+  position:relative;
+  width:min(580px, 100%);
+  height:auto;
+  display:block;
+  z-index:1;
+}
+
+.laptop-shadow{
+  position:absolute;
+  left:50%;
+  bottom:-20px;
+  transform:translateX(-50%);
+  width:70%;
+  height:34px;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,0.32), rgba(0,0,0,0) 72%);
+  filter:blur(2px);
+}
+
+/* ============ Process cards ============ */
+.process{
+  width:100%;
+  max-width: var(--content-max);
+  margin:0 auto;
+  padding: clamp(60px, 8vh, 90px) clamp(20px, 5vw, 40px) clamp(40px, 7vh, 70px);
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  justify-content:center;
+  gap: clamp(16px, 2.2vw, 26px);
+}
+
+.process-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:32px;
+  padding: clamp(26px, 4vh, 34px) clamp(22px, 3vw, 26px) 30px;
+  min-height: clamp(260px, 34vw, 380px);
+
+  background:linear-gradient(150deg, #ffffff 0%, #eeeeec 45%, #dcdcda 100%);
+  border:1px solid var(--card-border);
+
+  box-shadow:
+    0 30px 50px -24px rgba(0,0,0,0.22),
+    inset 0 1px 0 rgba(255,255,255,0.85);
+
+  transition:
+    transform 0.6s cubic-bezier(.34,1.56,.64,1),
+    box-shadow 0.6s ease;
+}
+
+.process-card:hover{
+  transform:translateY(-8px);
+  box-shadow:
+    0 44px 70px -26px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.process-card h3,
+.process-card p,
+.process-number{
+  position:relative;
+  z-index:2;
+}
+
+.process-card h3{
+  font-size:clamp(22px, 2.6vw, 32px);
+  font-weight:800;
+  letter-spacing:-0.01em;
+  color:var(--text);
+  line-height:1.2;
+}
+
+.process-card p{
+  margin-top:35px;
+  max-width:310px;
+  font-size:15px;
+  line-height:1.65;
+  font-weight:500;
+  color:var(--muted);
+}
+
+.process-number{
+  position:absolute;
+  right:22px;
+  bottom:8px;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(50px, 6vw, 72px);
+  letter-spacing:-0.02em;
+  color:rgba(0,0,0,0.09);
+  filter:blur(1.2px);
+}
+
+/* ============ Liquid hover ============ */
+
+.process-card::before,
+.process-card::after{
+  content:"";
+  position:absolute;
+  left:-15%;
+  bottom:-70%;
+  width:130%;
+  height:130%;
+  z-index:1;
+  pointer-events:none;
+  border-radius:40% 60% 62% 38% / 42% 46% 54% 58%;
+  opacity:0;
+  transform:translateY(0%) scale(0.85);
+  transition:
+    opacity 0.4s ease,
+    transform 1.1s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.process-card::before{
+  background:radial-gradient(circle at 30% 30%, rgba(0,0,0,0.05), rgba(0,0,0,0.015) 60%, transparent 80%);
+}
+
+.process-card::after{
+  background:radial-gradient(circle at 70% 60%, rgba(255,255,255,0.6), rgba(255,255,255,0) 65%);
+  transition-delay:0.12s;
+}
+
+.process-card:hover::before{
+  opacity:1;
+  transform:translateY(-30%) rotate(6deg) scale(1);
+  animation:liquidDrift 5s ease-in-out 1.1s infinite;
+}
+
+.process-card:hover::after{
+  opacity:0.55;
+  transform:translateY(-34%) rotate(-4deg) scale(1);
+  animation:liquidDrift 5.6s ease-in-out 1.1s infinite reverse;
+}
+
+@keyframes liquidDrift{
+  0%, 100% {
+    border-radius:40% 60% 62% 38% / 42% 46% 54% 58%;
+    transform:translateY(-30%) translateX(0%) rotate(6deg) scale(1);
+  }
+  33% {
+    border-radius:55% 45% 40% 60% / 55% 60% 40% 45%;
+    transform:translateY(-35%) translateX(3%) rotate(9deg) scale(1.03);
+  }
+  66% {
+    border-radius:46% 54% 56% 44% / 60% 40% 60% 40%;
+    transform:translateY(-27%) translateX(-3%) rotate(2deg) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .process-card{ transition:none; }
+  .process-card:hover{ transform:none; }
+  .process-card::before,
+  .process-card::after{
+    transition:none;
+    animation:none !important;
+  }
+  .process-card:hover::before,
+  .process-card:hover::after{
+    transform:none;
+    opacity:0;
+  }
+}
+
+/* =========================================================
+   BUNS — GALERÍA DE APLICACIONES
+========================================================= */
+
+.buns-section {
+
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  padding:
+    clamp(45px, 6vh, 70px)
+    clamp(20px, 4vw, 50px)
+    clamp(35px, 5vh, 55px);
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.buns-header {
+
+  text-align: center;
+
+  margin-bottom:
+    clamp(22px, 3vh, 32px);
+
+}
+
+
+.buns-eyebrow {
+
+  margin: 0 0 8px;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+
+  color: #777;
+
+}
+
+
+.buns-title {
+
+  margin: 0;
+
+  font-size:
+    clamp(34px, 4.5vw, 56px);
+
+  font-weight: 900;
+
+  letter-spacing: -0.055em;
+
+  line-height: 0.95;
+
+}
+
+
+/* =========================================================
+   GALERÍA
+========================================================= */
+
+.buns-gallery {
+
+  position: relative;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+
+/* =========================================================
+   VISOR
+========================================================= */
+
+.buns-viewer {
+
+  width: min(
+    820px,
+    calc(100vw - 150px)
+  );
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+}
+
+
+/* =========================================================
+   IMAGEN
+========================================================= */
+
+.buns-image-wrap {
+
+  position: relative;
+
+  width: 100%;
+
+  height:
+    clamp(330px, 36vw, 440px);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+}
+
+
+.buns-image {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+  will-change: transform, opacity;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(.22, 1, .36, 1);
+
+}
+
+
+/* =========================================================
+   TRANSICIÓN
+========================================================= */
+
+.buns-image.is-changing {
+
+  opacity: 0;
+
+  transform:
+    scale(0.96)
+    translateY(8px);
+
+}
+
+
+/* =========================================================
+   INFORMACIÓN
+========================================================= */
+
+.buns-info {
+
+  width: 100%;
+
+  margin-top:
+    clamp(12px, 1.5vh, 18px);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+}
+
+
+.buns-work-title {
+
+  margin: 0;
+
+  font-size:
+    clamp(16px, 1.5vw, 20px);
+
+  font-weight: 700;
+
+  letter-spacing: -0.025em;
+
+}
+
+
+.buns-counter {
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+
+  color: #000;
+
+}
+
+
+/* =========================================================
+   FLECHAS — GLASS NEGRO
+========================================================= */
+
+.buns-nav {
+
+  position: absolute;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 48px;
+
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border: 1px solid
+    rgba(255,255,255,0.12);
+
+  border-radius: 50%;
+
+  background:
+    rgba(0,0,0,0.9);
+
+  color: #fff;
+
+  backdrop-filter: blur(14px);
+
+  -webkit-backdrop-filter: blur(14px);
+
+  cursor: pointer;
+
+  z-index: 5;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+
+}
+
+
+.buns-nav svg {
+
+  width: 20px;
+
+  height: 20px;
+
+}
+
+
+.buns-nav:hover {
+
+  background:
+    rgba(0,0,0,1);
+
+  border-color:
+    rgba(255,255,255,0.35);
+
+}
+
+
+.buns-nav-prev {
+
+  left: 0;
+
+}
+
+
+.buns-nav-next {
+
+  right: 0;
+
+}
+
+
+.buns-nav-prev:hover {
+
+  transform:
+    translateY(-50%)
+    translateX(-3px)
+    scale(1.05);
+
+}
+
+
+.buns-nav-next:hover {
+
+  transform:
+    translateY(-50%)
+    translateX(3px)
+    scale(1.05);
+
+}
+
+
+.buns-nav:active {
+
+  transform:
+    translateY(-50%)
+    scale(0.94);
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (min-width: 701px) and (max-height: 800px) {
+
+  .buns-section {
+
+    padding-top: 35px;
+    padding-bottom: 30px;
+
+  }
+
+  .buns-header {
+
+    margin-bottom: 18px;
+
+  }
+
+  .buns-title {
+
+    font-size: 44px;
+
+  }
+
+  .buns-image-wrap {
+
+    height: 390px;
+
+  }
+
+
+  .buns-nav {
+
+    width: 40px;
+
+    height: 40px;
+
+  }
+
+
+  .buns-nav svg {
+
+    width: 17px;
+
+    height: 17px;
+
+  }
+
+
+  .buns-nav-prev {
+
+    left: 0;
+
+  }
+
+
+  .buns-nav-next {
+
+    right: 0;
+
+  }
+
+
+  .buns-work-title {
+
+    font-size: 15px;
+
+  }
+
+
+  .buns-counter {
+
+    font-size: 11px;
+
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .buns-image {
+
+    transition: none;
+
+  }
+
+}
+
+/* =========================================================================
+   ============================ RESPONSIVE ==================================
+   ========================================================================= */
+
+/* ---------- Tablet: el hero pasa a 1 columna ---------- */
+@media (max-width: 980px) {
+
+  .hero{
+    grid-template-columns: 1fr;
+    padding: clamp(84px, 13vh, 110px) clamp(20px, 5vw, 48px) 20px;
+    gap: 28px;
+    text-align: left;
+  }
+
+  .hero-media{
+    order: 2;
+    padding: 0;
+  }
+
+  .hero-description{ max-width: 560px; }
+
+  .process{
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    padding: 16px 32px 56px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+
+  .nav-pill{
+    top: 14px;
+    padding: 5px;
+    gap: 2px;
+  }
+
+  .nav-item{
+    padding: 8px 14px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .hero{
+    padding: 78px 20px 16px;
+    gap: 24px;
+  }
+
+  .hero-title{
+    font-size: clamp(36px, 11vw, 52px);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-subtitle{ font-size: 17px; }
+
+  .hero-description{ font-size: 14.5px; }
+
+  .tag{
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+
+  .btn-primary{
+    width: 100%;
+    justify-content: center;
+    padding: 12px 16px;
+    font-size: 13.5px;
+  }
+
+  .process{
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    padding: 50px 20px 48px;
+    gap: 16px;
+  }
+
+  .process-card{
+    min-height: 220px;
+    padding: 24px 22px 26px;
+  }
+
+  .process-card h3{
+    font-size: 23px;
+  }
+
+  .process-card p{
+    max-width: none;
+    font-size: 13.5px;
+    margin-top: 20px;
+  }
+
+  .process-number{
+    font-size: 52px;
+    right: 18px;
+    bottom: 6px;
+  }
+}
+
+/* ---------- Mobile: el celular ocupa más ancho relativo ---------- */
+
+@media (max-width: 480px) {
+  .phone-frame {
+    width: min(300px, 78vw);
+    border-radius: 38px;
+    padding: 10px;
+  }
+  .reel-screen { border-radius: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-disc { animation: none !important; }
+  .reel-center-icon { transition: none; }
+}

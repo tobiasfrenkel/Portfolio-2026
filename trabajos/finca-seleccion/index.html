@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Branding Audiovisual — Radar | Tobias Frenkel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/finca-seleccion.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- =====================================================
+       NAVIGATION
+  ====================================================== -->
+  <nav class="nav-pill" aria-label="Navegación principal">
+    <a href="../../inicio/index.html" class="nav-item">Inicio</a>
+    <a href="../../contacto/index.html" class="nav-item">Contacto</a>
+  </nav>
+
+
+  <!-- =====================================================
+       HERO
+  ====================================================== -->
+  <header class="hero">
+
+    <div class="hero-text">
+      <h1 class="hero-title">Pack Finca<br> Selección</h1>
+      <h2 class="hero-subtitle">Finca Selección – Packaging Premium</h2>
+
+      <p class="hero-description">
+        Una propuesta de diseño editorial y packaging para sorrentinos de masa fina, fusionando la tradición artesanal italiana con una estética gourmet moderna, limpia y altamente sofisticada.
+      </p>
+
+      <ul class="tag-list">
+        <li class="tag">Illustrator</li>
+        <li class="tag">Packaging Design</li>
+        <li class="tag">Art Direction</li>
+      </ul>
+
+      <a href="#videoSection" class="btn-primary" id="heroPlayLink">
+          <path d="M1 1v10l8-5-8-5z" fill="currentColor"/>
+        </svg>
+        Ver Packaging 3D
+      </a>
+    </div>
+
+    <div class="hero-media">
+      <img
+        class="hero-image"
+        src="assets/mockup-finca-seleccion-hero.png"
+        alt="Mockup del video IA Real Estate"
+      >
+      <div class="laptop-shadow" aria-hidden="true"></div>
+    </div>
+
+  </header>
+
+
+  <!-- =====================================================
+       DESAFÍO / OBJETIVO / RESULTADO
+  ====================================================== -->
+  <section class="process" aria-label="Proceso del proyecto">
+
+    <article class="process-card">
+      <h3>Desafío</h3>
+      <p>Lograr una identidad visual que eleve el producto en el punto de venta, transmitiendo la calidad artesanal y el estatus "premium" frente a opciones de consumo masivo en el mercado.</p>
+      <span class="process-number">01</span>
+    </article>
+
+    <article class="process-card">
+      <h3>Objetivo</h3>
+      <p>Crear un sistema de packaging diferenciador para tres sabores distintos, equilibrando tipografías elegantes con texturas visuales que evoquen frescura y maestría culinaria.</p>
+      <span class="process-number">02</span>
+    </article>
+
+    <article class="process-card">
+      <h3>Resultado</h3>
+      <p>Un empaque visualmente impactante que comunica el valor del producto desde el primer contacto, estableciendo una presencia de marca coherente, exclusiva y apetecible en góndola.</p>
+      <span class="process-number">03</span>
+    </article>
+
+  </section>
+
+
+<!-- =====================================================
+     PACKAGING — ELEGÍ TU SABOR
+====================================================== -->
+
+<section
+  class="packaging-section"
+  id="packagingSection"
+>
+
+  <h2 class="packaging-title">
+    Elegí tu sabor
+  </h2>
+
+
+  <div class="pkg-single">
+
+
+    <!-- FLECHA IZQUIERDA -->
+
+    <button
+      class="pkg-nav pkg-nav-prev"
+      id="pkgPrev"
+      type="button"
+      aria-label="Sabor anterior"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+
+        <path
+          d="M15 5l-7 7 7 7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+      </svg>
+
+    </button>
+
+
+    <!-- VISOR -->
+
+    <div
+      class="pkg-viewer"
+      id="pkgViewer"
+      tabindex="0"
+      role="region"
+      aria-label="Packaging 3D"
+    >
+
+      <div
+        class="pkg-stage"
+        id="pkgStage"
+      >
+
+        <div
+          class="pkg-light"
+          aria-hidden="true"
+        ></div>
+
+
+        <div
+          class="pkg-cube"
+          id="pkgCube"
+        >
+
+          <!-- FRENTE -->
+
+          <div class="pkg-face pkg-front">
+
+            <img
+              id="faceFront"
+              src="assets/cordero-al-malbec-frente.jpg"
+              alt="Cordero al Malbec — frente"
+            >
+
+          </div>
+
+
+          <!-- ATRÁS -->
+
+          <div class="pkg-face pkg-back">
+
+            <img
+              id="faceBack"
+              src="assets/cordero-al-malbec-atras.jpg"
+              alt="Cordero al Malbec — atrás"
+            >
+
+          </div>
+
+
+          <!-- DERECHA -->
+
+          <div class="pkg-face pkg-right">
+
+            <img
+              id="faceRight"
+              src="assets/cordero-al-malbec-lateral-der.png"
+              alt="Cordero al Malbec — lateral derecho"
+            >
+
+          </div>
+
+
+          <!-- IZQUIERDA -->
+
+          <div class="pkg-face pkg-left">
+
+            <img
+              id="faceLeft"
+              src="assets/cordero-al-malbec-lateral-izq.jpg"
+              alt="Cordero al Malbec — lateral izquierdo"
+            >
+
+          </div>
+
+
+          <!-- ARRIBA -->
+
+          <div class="pkg-face pkg-top">
+
+            <img
+              id="faceTop"
+              src="assets/cordero-al-malbec-arriba.jpg"
+              alt="Cordero al Malbec — arriba"
+            >
+
+          </div>
+
+
+          <!-- ABAJO -->
+
+          <div class="pkg-face pkg-bottom">
+
+            <img
+              id="faceBottom"
+              src="assets/cordero-al-malbec-abajo.jpg"
+              alt="Cordero al Malbec — abajo"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div
+          class="pkg-shadow"
+          aria-hidden="true"
+        ></div>
+
+      </div>
+
+
+      <!-- INFORMACIÓN INFERIOR -->
+
+      <div class="pkg-info">
+
+        <h3
+          class="pkg-title"
+          id="pkgTitle"
+        >
+          Cordero al Malbec
+        </h3>
+
+        <span
+          class="pkg-counter"
+          id="pkgCounter"
+        >
+          01 / 03
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- FLECHA DERECHA -->
+
+    <button
+      class="pkg-nav pkg-nav-next"
+      id="pkgNext"
+      type="button"
+      aria-label="Siguiente sabor"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+
+        <path
+          d="M9 5l7 7-7 7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+      </svg>
+
+    </button>
+
+  </div>
+
+</section>
+
+<script src="js/finca-seleccion.js"></script>
+</body>
+</html>
