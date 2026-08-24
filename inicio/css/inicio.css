@@ -1,0 +1,1203 @@
+/* =========================================================
+   PORTFOLIO — HOME
+   ========================================================= */
+
+/* =========================================================
+   TOKENS
+   ========================================================= */
+
+:root {
+  --bg: #0a0a0a;
+  --text: #ffffff;
+
+  --muted: #8a8a8a;
+  --muted-dim: #5c5c5c;
+
+  --border: rgba(255, 255, 255, 0.09);
+
+  --pill-bg: linear-gradient(
+    160deg,
+    #2c2c2c,
+    #161616
+  );
+
+  --card-bg: #e9e9eb;
+  --card-border: rgba(255, 255, 255, 0.35);
+
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.page {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.nav-pill {
+  position: fixed;
+
+  top: clamp(12px, 2.5vh, 24px);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 100;
+
+  display: flex;
+  gap: 4px;
+
+  padding: 6px;
+
+  border-radius: 999px;
+
+  background: var(--pill-bg);
+
+  border: 1px solid var(--border);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+
+.nav-item {
+  padding: 9px 20px;
+
+  border-radius: 999px;
+
+  font-size: 12.5px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+
+  color: var(--muted);
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.nav-item.active {
+  color: #0a0a0a;
+  background: #ffffff;
+}
+
+
+.nav-item:not(.active):hover {
+  color: var(--text);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(70px, 10vh, 110px) clamp(16px, 4vw, 40px) 0;
+  z-index: 10;
+}
+
+
+.hero-title {
+  font-family: var(--font-display);
+
+  font-weight: 900;
+
+  font-size: clamp(
+    26px,
+    7.2vw,
+    108px
+  );
+
+  line-height: 1;
+
+  letter-spacing: -0.025em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+
+.hero-subtitle {
+  margin-top: clamp(
+    10px,
+    1.6vh,
+    20px
+  );
+
+  max-width: 900px;
+
+  font-size: clamp(
+    14px,
+    1.9vw,
+    22px
+  );
+
+  font-weight: 600;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  letter-spacing: 0.005em;
+}
+
+
+.scroll-cue {
+  margin-top: clamp(
+    14px,
+    2.4vh,
+    30px
+  );
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--muted-dim);
+
+  font-size: 10.5px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+
+  animation: cueBob 2.2s ease-in-out infinite;
+}
+
+
+@keyframes cueBob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   PROJECT STAGE & REFLEJO DE SUELO EN DEGRADÉ
+   ========================================================= */
+
+.stage {
+  flex: 1 1 auto;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Suelo brillante con efecto espejo y degradé estirado */
+.stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 240px;
+  background: radial-gradient(
+    ellipse 55% 35% at 50% 15%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 35%,
+    rgba(10, 10, 10, 0.85) 70%,
+    var(--bg) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   CARDS MÁS ANCHAS Y SOMBRAS INDIVIDUALES EN EL SUELO
+   ========================================================= */
+
+.card {
+  position: absolute;
+
+  /* Incrementamos el ancho y el aspect-ratio para dar espacio horizontal al título */
+  width: min(420px, 25vw);
+  aspect-ratio: 0.90;
+
+  will-change: transform, opacity, filter;
+  transform-style: preserve-3d;
+}
+
+/* Sombra/Luz blanca proyectada en el suelo debajo de cada tarjeta */
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: -40px; /* Ajusta este valor según cuánto quieras separarla */
+  left: 50%;
+  transform: translateX(-50%) scaleY(0.3);
+  width: 90%;
+  height: 60px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(15px);
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+/* Opcional: Que la sombra sea más intensa si la tarjeta es la activa */
+.card.is-active::after {
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.card-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  border-radius: 20px;
+  overflow: hidden;
+  background: #121212;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  cursor: pointer;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Card central activa con borde encendido */
+.card.is-active .card-link {
+  border: 2px solid #ffffff;
+  box-shadow: 
+    0 0 20px rgba(255, 255, 255, 0.35),
+    0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================================
+   CARD MEDIA & OVERLAY
+   ========================================================= */
+
+.card-media {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  background: #0d0d0d;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  transform: scale(1);
+
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+
+.card-link:hover .card-media img {
+  transform: scale(1.03);
+}
+
+
+/* =========================================================
+   CARD FOOTER & DEGRADADO DE CONTRASTE
+   ========================================================= */
+
+.card-footer {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 42%;
+
+  padding:
+    0
+    24px
+    24px;
+
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  /* Oscurecimiento gradual para dar máximo contraste al texto */
+  background: linear-gradient(
+    to top,
+    rgba(5, 5, 5, 0.96) 0%,
+    rgba(5, 5, 5, 0.72) 45%,
+    rgba(5, 5, 5, 0) 100%
+  );
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   CARD TEXT (TEXTO PROTAGONISTA)
+   ========================================================= */
+
+.card-text {
+  min-width: 0;
+}
+
+
+.card-text h3 {
+  font-size: clamp(
+    20px,
+    2.1vw,
+    30px
+  );
+
+  font-weight: 800;
+
+  letter-spacing: -0.03em;
+
+  line-height: 1.05;
+
+  color: #ffffff;
+
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+
+.card-tag {
+  margin-top: 6px;
+
+  font-size: clamp(
+    12px,
+    1.05vw,
+    15px
+  );
+
+  font-weight: 500;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  line-height: 1.2;
+
+  letter-spacing: -0.01em;
+
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================================================
+   CARD ARROW (BOTÓN GLASS)
+   ========================================================= */
+
+.card-arrow {
+  flex: none;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.14);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+.card-link:hover .card-arrow {
+  background: #ffffff;
+
+  color: #0a0a0a;
+
+  border-color: #ffffff;
+
+  transform: scale(1.08) rotate(45deg);
+}
+
+/* =========================================================
+   PROJECT TRANSITION
+   VIDEO EXPLICATIVO — WHITE UNIVERSE
+========================================================= */
+
+.project-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  background: #050505;
+
+  opacity: 1;
+}
+
+
+/* =========================================================
+   CAPA OSCURA
+   Hace desaparecer suavemente el portfolio
+========================================================= */
+
+.project-transition-dark {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at var(--origin-x) var(--origin-y),
+      rgba(255,255,255,.10) 0%,
+      rgba(255,255,255,0) 28%
+    ),
+    #050505;
+
+  opacity: 0;
+
+  animation:
+    transitionDark
+    850ms
+    cubic-bezier(.22,1,.36,1)
+    forwards;
+}
+
+
+/* =========================================================
+   PORTAL BLANCO
+========================================================= */
+
+.project-transition-portal {
+  position: absolute;
+
+  left: var(--origin-x);
+  top: var(--origin-y);
+
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    scale(0);
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.9),
+    0 0 40px rgba(255,255,255,.8),
+    0 0 100px rgba(255,255,255,.55),
+    0 0 180px rgba(255,255,255,.25);
+
+  animation:
+    whitePortal
+    1050ms
+    cubic-bezier(.16,1,.3,1)
+    40ms
+    forwards;
+}
+
+
+/* =========================================================
+   HALO DEL PORTAL
+========================================================= */
+
+.project-transition-halo {
+  position: absolute;
+
+  left: var(--origin-x);
+  top: var(--origin-y);
+
+  width: 120px;
+  height: 120px;
+
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    scale(.15);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,255,255,.95) 0%,
+      rgba(255,255,255,.65) 20%,
+      rgba(255,255,255,.18) 48%,
+      rgba(255,255,255,0) 72%
+    );
+
+  filter: blur(8px);
+
+  opacity: 0;
+
+  animation:
+    portalHalo
+    850ms
+    cubic-bezier(.16,1,.3,1)
+    forwards;
+}
+
+
+/* =========================================================
+   ANILLOS
+   Dan sensación de profundidad / universo
+========================================================= */
+
+.project-transition-ring {
+  position: absolute;
+
+  left: var(--origin-x);
+  top: var(--origin-y);
+
+  width: 80px;
+  height: 80px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255,255,255,.65);
+
+  transform:
+    translate(-50%, -50%)
+    scale(.3);
+
+  opacity: 0;
+
+  animation:
+    portalRing
+    900ms
+    cubic-bezier(.16,1,.3,1)
+    80ms
+    forwards;
+}
+
+.project-transition-ring.ring-2 {
+  animation-delay: 140ms;
+  border-color: rgba(255,255,255,.35);
+}
+
+.project-transition-ring.ring-3 {
+  animation-delay: 200ms;
+  border-color: rgba(255,255,255,.18);
+}
+
+
+/* =========================================================
+   UNIVERSO BLANCO FINAL
+========================================================= */
+
+.project-transition-white {
+  position: absolute;
+  inset: 0;
+
+  background: #ffffff;
+
+  opacity: 0;
+
+  transform: scale(1.04);
+
+  animation:
+    whiteUniverse
+    850ms
+    cubic-bezier(.22,1,.36,1)
+    260ms
+    forwards;
+}
+
+
+/* =========================================================
+   TEXTO DEL PROYECTO
+========================================================= */
+
+.project-transition-title {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    translateY(20px);
+
+  color: #0a0a0a;
+
+  text-align: center;
+
+  opacity: 0;
+
+  z-index: 20;
+
+  animation:
+    transitionTitle
+    500ms
+    cubic-bezier(.22,1,.36,1)
+    520ms
+    forwards;
+}
+
+.project-transition-title span {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: .22em;
+
+  text-transform: uppercase;
+
+  color: rgba(0,0,0,.42);
+}
+
+.project-transition-title strong {
+  display: block;
+
+  font-size: clamp(28px, 5vw, 72px);
+
+  font-weight: 900;
+
+  letter-spacing: -.055em;
+
+  line-height: .95;
+}
+
+
+/* =========================================================
+   LÍNEA DE LUZ
+========================================================= */
+
+.project-transition-line {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 1px;
+  height: 0;
+
+  transform: translate(-50%, -50%);
+
+  background: rgba(0,0,0,.15);
+
+  z-index: 19;
+
+  animation:
+    transitionLine
+    700ms
+    cubic-bezier(.22,1,.36,1)
+    500ms
+    forwards;
+}
+
+
+/* =========================================================
+   ANIMACIONES
+========================================================= */
+
+@keyframes transitionDark {
+
+  0% {
+    opacity: 0;
+  }
+
+  35% {
+    opacity: .35;
+  }
+
+  100% {
+    opacity: .82;
+  }
+}
+
+
+@keyframes whitePortal {
+
+  0% {
+    transform:
+      translate(-50%, -50%)
+      scale(0);
+
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(180);
+    
+    opacity: 1;
+  }
+}
+
+
+@keyframes portalHalo {
+
+  0% {
+    transform:
+      translate(-50%, -50%)
+      scale(.15);
+
+    opacity: 0;
+  }
+
+  25% {
+    opacity: .9;
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(7);
+
+    opacity: 0;
+  }
+}
+
+
+@keyframes portalRing {
+
+  0% {
+    transform:
+      translate(-50%, -50%)
+      scale(.3);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: .8;
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(12);
+
+    opacity: 0;
+  }
+}
+
+
+@keyframes whiteUniverse {
+
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  45% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+@keyframes transitionTitle {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(-50%, -50%)
+      translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      translateY(0);
+  }
+}
+
+
+@keyframes transitionLine {
+
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+
+  50% {
+    height: 80px;
+    opacity: 1;
+  }
+
+  100% {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   CARDS DURANTE LA TRANSICIÓN
+========================================================= */
+
+.cards.is-transitioning .card:not(.transition-origin) {
+
+  transition:
+    opacity .55s cubic-bezier(.22,1,.36,1),
+    filter .55s cubic-bezier(.22,1,.36,1),
+    transform .55s cubic-bezier(.22,1,.36,1);
+
+  opacity: 0 !important;
+
+  filter:
+    brightness(.25)
+    blur(10px) !important;
+}
+
+
+.cards.is-transitioning .card.transition-origin {
+
+  z-index: 9999 !important;
+
+  transition:
+    filter .45s ease,
+    opacity .45s ease;
+
+  opacity: 1 !important;
+
+  filter: brightness(1.15);
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .project-transition-portal,
+  .project-transition-halo,
+  .project-transition-ring,
+  .project-transition-white,
+  .project-transition-title,
+  .project-transition-line,
+  .project-transition-dark {
+
+    animation: none !important;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/*
+   El diseño escala fluidamente.
+   Solo cambiamos la composición cuando realmente
+   cambia la forma de interactuar con el sitio.
+*/
+
+@media (max-width: 780px) {
+
+  html,
+  body {
+    overflow: hidden;
+  }
+
+  /* =========================
+     NAV
+     ========================= */
+
+  .nav-pill {
+    top: clamp(10px, 2vh, 18px);
+    padding: clamp(4px, 1.2vw, 6px);
+    gap: 2px;
+  }
+
+  .nav-item {
+    padding:
+      clamp(7px, 1.8vw, 9px)
+      clamp(11px, 3vw, 16px);
+
+    font-size: clamp(9px, 2.2vw, 11px);
+  }
+
+
+  /* =========================
+     HERO
+     ========================= */
+
+  .hero {
+  padding:
+    clamp(25px, 12vh, 145px)
+    clamp(14px, 5vw, 32px)
+    0;
+}
+
+.hero-title {
+  width: min(100%, 9ch);
+
+  margin-inline: auto;
+
+  font-size: clamp(
+    52px,
+    14.5vw,
+    82px
+  );
+
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+
+  white-space: normal;
+}
+
+.hero-subtitle {
+  width: min(100%, 380px);
+
+  margin:
+    clamp(16px, 2.5vh, 24px)
+    auto
+    0;
+
+  font-size: clamp(
+    15px,
+    4.2vw,
+    24px
+  );
+
+  line-height: 1.25;
+}
+
+  .scroll-cue {
+    display: none;
+  }
+
+
+  /* =========================
+     STAGE
+     ========================= */
+
+.stage {
+  flex: 1 1 auto;
+
+  margin-top: clamp(
+    4px,
+    1.2vh,
+    12px
+  );
+
+  padding:
+    0
+    0
+    clamp(30px, 5vh, 50px);
+}
+
+
+  /* =========================
+     CARDS
+     ========================= */
+
+.card {
+  width: 82vw;
+  aspect-ratio: 0.97;
+}
+
+  .card-link {
+    border-radius: clamp(
+      16px,
+      4vw,
+      20px
+    );
+  }
+
+
+  /* =========================
+     CARD FOOTER
+     ========================= */
+
+  .card-footer {
+    height: 42%;
+
+    padding:
+      0
+      clamp(14px, 4vw, 20px)
+      clamp(15px, 4vw, 20px);
+  }
+
+
+  /* =========================
+     CARD TYPOGRAPHY
+     ========================= */
+
+.card-text h3 {
+  font-size: clamp(
+    17px,
+    4.8vw,
+    22px
+  );
+
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.card-tag {
+  margin-top: clamp(
+    4px,
+    1vw,
+    6px
+  );
+
+  font-size: clamp(
+    10px,
+    2.7vw,
+    13px
+  );
+
+  line-height: 1.2;
+}
+
+
+  /* =========================
+     ARROW
+     ========================= */
+
+  .card-arrow {
+    width: clamp(
+      28px,
+      8vw,
+      34px
+    );
+
+    height: clamp(
+      28px,
+      8vw,
+      34px
+    );
+
+    font-size: clamp(
+      11px,
+      3vw,
+      14px
+    );
+  }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .card,
+  .card-link,
+  .card-media img,
+  .card-arrow,
+  .scroll-cue {
+    transition: none !important;
+    animation: none !important;
+  }
+}
