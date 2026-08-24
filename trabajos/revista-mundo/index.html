@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revista Editorial — Mundo | Tobias Frenkel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/revista-mundo.css">
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- =====================================================
+       NAVIGATION
+  ====================================================== -->
+  <nav class="nav-pill" aria-label="Navegación principal">
+    <a href="../../inicio/index.html" class="nav-item">Inicio</a>
+    <a href="../../contacto/index.html" class="nav-item">Contacto</a>
+  </nav>
+
+
+  <!-- =====================================================
+       HERO
+  ====================================================== -->
+  <header class="hero">
+
+  <div class="hero-text">
+    <h1 class="hero-title">Revista<br>Editorial</h1>
+    <h2 class="hero-subtitle">Mundo – Rediseño editorial</h2>
+
+    <p class="hero-description">
+      Un diseño editorial que plasma la vibrante cultura del carnaval mediante una diagramación rítmica, jerarquía tipográfica y composiciones de alto impacto.
+    </p>
+
+    <ul class="tag-list">
+      <li class="tag">InDesign</li>
+      <li class="tag">Photoshop</li>
+      <li class="tag">Editorial Design</li>
+    </ul>
+
+    <a href="#magazineSection" class="btn-primary" id="heroPlayLink">
+        <path d="M1 1v10l8-5-8-5z" fill="currentColor"/>
+      </svg>
+      Ver Revista
+    </a>
+  </div>
+
+  <div class="hero-media">
+    <img
+      class="hero-image"
+      src="assets/mockup-revista-mundo-hero.png"
+      alt="Mockup Revista Mundo"
+    >
+    <div class="laptop-shadow" aria-hidden="true"></div>
+  </div>
+
+</header>
+
+
+  <!-- =====================================================
+       DESAFÍO / OBJETIVO / RESULTADO
+  ====================================================== -->
+  <section class="process" aria-label="Proceso del proyecto">
+
+    <article class="process-card">
+      <h3>Desafío</h3>
+      <p>Organizar la amplia riqueza cultural y fotográfica del carnaval en un diseño editorial dinámico, priorizando la legibilidad y la jerarquía visual.</p>
+      <span class="process-number">01</span>
+    </article>
+
+    <article class="process-card">
+      <h3>Objetivo</h3>
+      <p>Crear un diseño editorial que integre fotografía, tipografía y color para representar la energía del carnaval brasileño en dobles páginas de la revista.</p>
+      <span class="process-number">02</span>
+    </article>
+
+    <article class="process-card">
+      <h3>Resultado</h3>
+      <p>Una pieza editorial con una estética vibrante que potencia la cultura brasileña mediante una composición limpia, moderna y armónica.</p>
+      <span class="process-number">03</span>
+    </article>
+
+  </section>
+
+
+<!-- =====================================================
+     MAGAZINE INTERACTIVE PREVIEW
+====================================================== -->
+
+<section class="magazine-preview-section" id="magazineSection">
+
+  <div class="magazine-preview-header">
+    <div class="magazine-preview-label">
+      <span class="preview-dot"></span>
+      MOCKUP INTERACTIVO
+    </div>
+    <p>Hacé clic o arrastrá las esquinas para pasar de página.</p>
+  </div>
+
+  <div class="magazine-viewport">
+    <!-- Botón flotante Glassmorphism para Zoom / Ampliar -->
+    <button type="button" id="btnZoom" class="btn-zoom-glass" title="Ampliar revista">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        <line x1="11" y1="8" x2="11" y2="14"></line>
+        <line x1="8" y1="11" x2="14" y2="11"></line>
+      </svg>
+      <span>Zoom</span>
+    </button>
+
+    <div id="magazine" class="container-magazine is-cover">
+      <!-- Tapa (página simple centrada) -->
+      <img src="assets/Tapa entrega_page-0001.jpg" data-single="true" alt="Tapa Revista Mundo" />
+
+      <!-- Pliegos dobles -->
+      <img src="assets/Apertura entrega_page-0001.jpg" alt="Apertura" />
+      <img src="assets/Nota 1 entrega_page-0001.jpg" alt="Nota 1" />
+      <img src="assets/Nota 2 entrega_page-0001.jpg" data-hard="true" alt="Nota 2 / Cierre" />
+    </div>
+  </div>
+
+</section>
+
+<!-- Modal de Zoom Lightbox -->
+<div id="zoomModal" class="zoom-modal">
+  <div class="zoom-modal-backdrop" id="zoomBackdrop"></div>
+  <div class="zoom-modal-content">
+    <button type="button" id="btnCloseZoom" class="btn-close-zoom">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <img id="zoomImage" src="" alt="Vista ampliada" />
+  </div>
+</div>
+
+<!-- Librería PageFlip CDN -->
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script src="js/revista-mundo.js"></script>
+</body>
+</html>

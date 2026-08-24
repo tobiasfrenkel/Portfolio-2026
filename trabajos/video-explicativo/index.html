@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Explicativo — Coroico | Tobias Frenkel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/video-explicativo.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- =====================================================
+       NAVIGATION
+  ====================================================== -->
+  <nav class="nav-pill" aria-label="Navegación principal">
+    <a href="../../inicio/index.html" class="nav-item">Inicio</a>
+    <a href="../../contacto/index.html" class="nav-item">Contacto</a>
+  </nav>
+
+
+  <!-- =====================================================
+       HERO
+  ====================================================== -->
+  <header class="hero">
+
+    <div class="hero-text">
+      <h1 class="hero-title">Video<br>Explicativo</h1>
+      <h2 class="hero-subtitle">Coroico – La ruta de la muerte</h2>
+
+      <p class="hero-description">
+        Un recorrido audiovisual que muestra la adrenalina y la belleza
+        natural de la carretera mas peligrosa del mundo, desde La Paz
+        hasta Coroico.
+      </p>
+
+      <ul class="tag-list">
+        <li class="tag">After Effects</li>
+        <li class="tag">Photoshop</li>
+        <li class="tag">Motion Graphics</li>
+      </ul>
+
+      <a href="#videoSection" class="btn-primary" id="heroPlayLink">
+        <svg class="btn-play-icon" width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+          <path d="M1 1v10l8-5-8-5z" fill="currentColor"/>
+        </svg>
+        Ver Video Completo
+      </a>
+    </div>
+
+    <div class="hero-media">
+      <img
+        class="hero-image"
+        src="assets/video-explicativo.png"
+        alt="Mockup del video Coroico - La ruta de la muerte"
+      >
+      <div class="laptop-shadow" aria-hidden="true"></div>
+    </div>
+
+  </header>
+
+
+  <!-- =====================================================
+       DESAFÍO / OBJETIVO / RESULTADO
+  ====================================================== -->
+  <section class="process" aria-label="Proceso del proyecto">
+
+    <article class="process-card">
+      <h3>Desafío</h3>
+      <p>Comunicar un recorrido cargado de historia sin perder dinamismo y captar la atención de los visualizadores</p>
+      <span class="process-number">01</span>
+    </article>
+
+    <article class="process-card">
+      <h3>Objetivo</h3>
+      <p>Diseñar una experiencia audiovisual con una narrativa clara, imágenes impactantes y recursos de motion graphics.</p>
+      <span class="process-number">02</span>
+    </article>
+
+    <article class="process-card">
+      <h3>Resultado</h3>
+      <p>Una pieza que combina edición, animación y diseño para comunicar el recorrido de forma dinámica, inmersiva y memorable.</p>
+      <span class="process-number">03</span>
+    </article>
+
+  </section>
+
+
+<!-- =====================================================
+     VIDEO — full width, reproductor propio
+====================================================== -->
+<section class="video-section" id="videoSection">
+
+  <div class="video-frame" id="videoFrame">
+
+    <video
+      class="video-player"
+      id="videoPlayer"
+      preload="metadata"
+      playsinline
+      disablepictureinpicture
+    >
+      <source
+        src="assets/Frenkel_Tobias_2025_videoexplicativo.mp4"
+        type="video/mp4"
+      >
+      Tu navegador no soporta la reproducción de video.
+    </video>
+
+    <!-- botón grande central, visible solo antes de arrancar / en pausa -->
+    <button class="video-bigplay" id="videoBigPlay" aria-label="Reproducir video">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#0a0a0a"/></svg>
+    </button>
+
+    <!-- barra de controles propia -->
+    <div class="video-controls" id="videoControls">
+
+      <button class="vc-btn" id="vcPlay" aria-label="Reproducir / Pausar">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#ffffff"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" hidden><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="#ffffff"/></svg>
+      </button>
+
+      <button class="vc-btn" id="vcSkip" aria-label="Adelantar 10 segundos">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 5v14l10-7-10-7z" fill="#ffffff"/><rect x="17" y="5" width="2" height="14" fill="#ffffff"/></svg>
+      </button>
+
+      <span class="vc-time" id="vcTime">0:00 / 0:00</span>
+
+      <div class="vc-progress" id="vcProgress" role="slider" tabindex="0" aria-label="Progreso del video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="vc-progress-fill" id="vcProgressFill"></div>
+        <div class="vc-progress-handle" id="vcProgressHandle"></div>
+      </div>
+
+      <button class="vc-btn" id="vcMute" aria-label="Silenciar / Activar sonido">
+        <svg class="icon-vol-on" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#ffffff"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>
+        <svg class="icon-vol-off" viewBox="0 0 24 24" fill="none" hidden><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#ffffff"/><path d="M15.5 9.5l5 5m0-5l-5 5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>
+      </button>
+
+      <button class="vc-btn vc-speed" id="vcSpeed" aria-label="Velocidad de reproducción">1x</button>
+
+      <button class="vc-btn" id="vcFullscreen" aria-label="Pantalla completa">
+        <svg class="icon-expand" viewBox="0 0 24 24" fill="none"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <svg class="icon-compress" viewBox="0 0 24 24" fill="none" hidden><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="js/video-explicativo.js"></script>
+</body>
+</html>
