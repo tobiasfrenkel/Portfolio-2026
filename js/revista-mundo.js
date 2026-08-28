@@ -33,17 +33,27 @@ window.addEventListener('load', function () {
   if (typeof St === 'undefined' || !St.PageFlip) return;
 
   // 1. Configuración dinámica
-  const isMobile = window.innerWidth < 640;
-  
-  const pageFlip = new St.PageFlip(magazineContainer, {
-    width: isMobile ? 300 : 420, // Más chico en mobile
-    height: isMobile ? 420 : 580, // Más chico en mobile
-    size: "fixed",
-    showCover: true,
-    maxShadowOpacity: isMobile ? 0.2 : 0.35,
-    mobileScrollSupport: true,
-    clickEventForward: true
-  });
+const isMobile = window.innerWidth < 640;
+
+const mobilePageWidth = Math.floor((window.innerWidth - 32) / 2);
+const mobilePageHeight = Math.floor(mobilePageWidth * (580 / 420));
+
+const pageFlip = new St.PageFlip(magazineContainer, {
+  width: isMobile ? mobilePageWidth : 420,
+  height: isMobile ? mobilePageHeight : 580,
+
+  size: "fixed",
+
+  showCover: true,
+
+  // IMPORTANTE:
+  // obliga a mostrar las páginas de a dos en mobile
+  usePortrait: false,
+
+  maxShadowOpacity: isMobile ? 0.2 : 0.35,
+  mobileScrollSupport: true,
+  clickEventForward: true
+});
 
   pageFlip.loadFromHTML(magazineContainer.querySelectorAll('.page'));
 

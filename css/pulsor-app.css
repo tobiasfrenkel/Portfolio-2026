@@ -331,82 +331,304 @@ img{ max-width:100%; }
 }
 
 /* =========================================================
-   PROTOTIPO — Figma embebido, sin marco de celular propio
-   ========================================================= */
+   PROTOTIPO — iPhone Mockup
+========================================================= */
 
 .video-section {
+  position: relative;
   width: 100%;
-  padding: clamp(30px, 5vw, 60px) clamp(16px, 4vw, 40px);
-  background: transparent;
+  padding: clamp(50px, 7vw, 90px) 20px clamp(60px, 8vw, 100px);
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 30px;
+
+  background: transparent;
 }
 
-/* ---------- contenedor del embed ---------- */
 
-.figma-embed-wrap {
+/* =========================================================
+   iPHONE
+========================================================= */
+
+.iphone-mockup {
   position: relative;
-  width: min(320px, 82vw);
-  aspect-ratio: 9 / 19.5;
 
-  border-radius: 20px;
-  overflow: hidden;
-  background: #000;
+  /* EXACTAMENTE el mismo tamaño base que Mobile */
+  width: min(330px, 84vw);
+  aspect-ratio: 390 / 844;
 
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+  filter:
+    drop-shadow(0 45px 45px rgba(0,0,0,0.18))
+    drop-shadow(0 20px 25px rgba(0,0,0,0.10));
+
+  isolation: isolate;
+
+  /* Evita cualquier comportamiento extraño del iframe */
+  flex-shrink: 0;
 }
+
+
+/* ---------- marco exterior ---------- */
+
+.iphone-frame {
+  position: absolute;
+  inset: 0;
+
+  border-radius: 54px;
+
+  padding: 7px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f8f8f8 0%,
+      #d9d9d9 25%,
+      #bcbcbc 50%,
+      #ededed 75%,
+      #b8b8b8 100%
+    );
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.9),
+    inset 0 0 0 2px rgba(0,0,0,0.12),
+    inset 4px 0 7px rgba(255,255,255,0.55),
+    inset -4px 0 8px rgba(0,0,0,0.12);
+
+  overflow: visible;
+}
+
+
+/* ---------- pantalla ---------- */
+
+.iphone-screen {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 47px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,0.45),
+    inset 0 0 18px rgba(0,0,0,0.08);
+}
+
+
+/* =========================================================
+   FIGMA
+========================================================= */
 
 .figma-frame {
   position: absolute;
   inset: 0;
+
   width: 100%;
   height: 100%;
+
+  display: block;
   border: 0;
-  background: #fff;
+
+  background: transparent;
+
+  z-index: 1;
+
+  overflow: hidden;
 }
 
-/* ---------- loader mientras carga ---------- */
+
+/* =========================================================
+   DYNAMIC ISLAND
+========================================================= */
+
+.dynamic-island {
+  position: absolute;
+
+  top: 14px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 92px;
+  height: 27px;
+
+  border-radius: 999px;
+
+  background: #050505;
+
+  z-index: 10;
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.08),
+    0 1px 3px rgba(0,0,0,0.3);
+}
+
+
+/* =========================================================
+   BOTONES LATERALES
+========================================================= */
+
+.iphone-action-button,
+.iphone-volume-up,
+.iphone-volume-down,
+.iphone-side-button {
+  position: absolute;
+
+  display: block;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ededed,
+      #bdbdbd 50%,
+      #f4f4f4
+    );
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.8),
+    inset 0 -1px 1px rgba(0,0,0,0.15);
+}
+
+
+/* Action button izquierdo */
+
+.iphone-action-button {
+  left: -4px;
+  top: 112px;
+
+  width: 4px;
+  height: 28px;
+
+  border-radius: 4px 0 0 4px;
+}
+
+
+/* Volumen */
+
+.iphone-volume-up {
+  left: -4px;
+  top: 166px;
+
+  width: 4px;
+  height: 58px;
+
+  border-radius: 4px 0 0 4px;
+}
+
+.iphone-volume-down {
+  left: -4px;
+  top: 236px;
+
+  width: 4px;
+  height: 58px;
+
+  border-radius: 4px 0 0 4px;
+}
+
+
+/* Botón derecho */
+
+.iphone-side-button {
+  right: -4px;
+  top: 190px;
+
+  width: 4px;
+  height: 105px;
+
+  border-radius: 0 4px 4px 0;
+}
+
+
+/* =========================================================
+   REFLEJO SUTIL DEL VIDRIO
+========================================================= */
+
+.iphone-screen::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 20;
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255,255,255,0.12) 0%,
+      rgba(255,255,255,0.025) 24%,
+      transparent 45%
+    );
+
+  border-radius: inherit;
+}
+
+
+/* =========================================================
+   LOADER
+========================================================= */
 
 .figma-loading {
   position: absolute;
-  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0a0a;
-  z-index: 5;
-  transition: opacity 0.35s ease;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  visibility: hidden;
 }
 
 .figma-loading.is-hidden {
   opacity: 0;
-  pointer-events: none;
+  visibility: hidden;
 }
 
 .figma-spinner {
   width: 26px;
   height: 26px;
+
   border-radius: 50%;
-  border: 2.5px solid rgba(255, 255, 255, 0.2);
-  border-top-color: #ffffff;
+
+  border: 2.5px solid rgba(0,0,0,0.12);
+  border-top-color: #111111;
+
   animation: figmaSpin 0.8s linear infinite;
 }
 
 @keyframes figmaSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* ---------- botón: ver prototipo completo ---------- */
+
+/* =========================================================
+   BOTÓN FIGMA
+========================================================= */
 
 .figma-btn {
   display: inline-flex;
+
   align-items: center;
+  justify-content: center;
+
   gap: 8px;
 
   padding: 13px 22px;
+
   border-radius: 999px;
 
   background: #0a0a0a;
@@ -414,15 +636,158 @@ img{ max-width:100%; }
 
   font-size: 13.5px;
   font-weight: 700;
+
   letter-spacing: 0.01em;
 
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease;
 }
 
 .figma-btn:hover {
   transform: translateY(-2px);
+
   background: #1a1a1a;
-  box-shadow: 0 18px 34px -10px rgba(0, 0, 0, 0.45);
+
+  box-shadow:
+    0 18px 34px -10px rgba(0,0,0,0.45);
+}
+
+/* =========================================================
+   FIGMA — ocupa exactamente la pantalla del iPhone
+   ========================================================= */
+
+.figma-frame {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  border: 0;
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+
+  z-index: 1;
+}
+
+/* =========================================================
+   DESKTOP — MISMO iPHONE QUE MOBILE
+   ========================================================= */
+
+@media (min-width: 641px) {
+
+  .video-section {
+    padding: 25px 20px 35px;
+    gap: 18px;
+  }
+
+  .iphone-mockup {
+    width: min(330px, 84vw);
+    aspect-ratio: 390 / 844;
+  }
+
+  .iphone-frame {
+    border-radius: 49px;
+    padding: 6px;
+  }
+
+  .iphone-screen {
+    border-radius: 43px;
+  }
+
+  .dynamic-island {
+    top: 12px;
+    width: 84px;
+    height: 25px;
+  }
+
+  .figma-btn {
+    padding: 11px 20px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   iPHONE — RESPONSIVE
+========================================================= */
+
+@media (max-width: 640px) {
+
+  .video-section {
+    padding:
+      45px 16px
+      70px;
+  }
+
+  .iphone-mockup {
+    width: min(330px, 84vw);
+  }
+
+  .iphone-frame {
+    border-radius: 49px;
+    padding: 6px;
+  }
+
+  .iphone-screen {
+    border-radius: 43px;
+  }
+
+  .dynamic-island {
+    top: 12px;
+
+    width: 84px;
+    height: 25px;
+  }
+
+  .figma-btn {
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+
+@media (max-width: 380px) {
+
+  .iphone-mockup {
+    width: 82vw;
+  }
+
+  .iphone-frame {
+    border-radius: 44px;
+    padding: 5px;
+  }
+
+  .iphone-screen {
+    border-radius: 39px;
+  }
+
+  .dynamic-island {
+    width: 76px;
+    height: 23px;
+    top: 10px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .figma-spinner {
+    animation: none;
+  }
+
+  .figma-btn {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -574,6 +574,54 @@ img{ max-width:100%; }
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
 
+  /* =========================================================
+   REVISTA — MOBILE
+   Mantiene doble página como en desktop
+   ========================================================= */
+
+.magazine-preview-section {
+  height: auto;
+  min-height: 100vh;
+  padding: 40px 16px;
+  overflow: hidden;
+}
+
+.magazine-preview-header {
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.magazine-preview-header p {
+  font-size: 11px;
+  text-align: left;
+}
+
+.magazine-viewport {
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  margin-top: 20px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.container-magazine {
+  margin: 0 auto;
+}
+
+/* El botón queda arriba a la derecha */
+.btn-zoom-glass {
+  top: 5px;
+  right: 5px;
+  padding: 6px 12px;
+  font-size: 10px;
+}
+
   .nav-pill{
     top: 14px;
     padding: 5px;
@@ -682,36 +730,3 @@ img{ max-width:100%; }
   .laptop-shadow{ bottom: -30px; }
 
 }
-
-@media (max-width: 640px) {
-  /* Hacemos la revista aún más pequeña (0.5 es la mitad del tamaño) */
-  .stf__parent {
-    transform: scale(0.5) !important;
-    transform-origin: top center;
-    margin: 0 auto !important;
-  }
-
-  /* Ajustamos el contenedor para que no sobre espacio en blanco */
-  .magazine-viewport {
-    height: 300px !important; 
-    overflow: visible !important;
-  }
-
-  /* Aviso de rotación de pantalla */
-  .rotate-hint {
-    display: block;
-    text-align: center;
-    font-size: 12px;
-    color: #666;
-    margin-bottom: 10px;
-    padding: 5px;
-    background: #f0f0f0;
-    border-radius: 5px;
-  }
-}
-
-/* En desktop el aviso no se ve */
-.rotate-hint {
-  display: none;
-}
-
